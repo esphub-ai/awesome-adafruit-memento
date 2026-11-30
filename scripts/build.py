@@ -34,6 +34,7 @@ CHIP_IDS = {
 
 BOARDS = {
     "adafruit/memento": {
+        "boot_key": True,
         "soc": "esp32s3",
         "flash_mb": 4,
         "flash_bus": "quad",
@@ -222,6 +223,8 @@ def build_project(
         f"-DEH_PROJECT_DIR={project_dir.resolve()}",
         f"-DEH_APP_NAME={slug}",
     ]
+    if board.get("boot_key"):
+        options.append("-DEH_BOOT_KEY=1")
     if "m5_board_id" in board:
         options.append(f"-DEH_M5_BOARD_ID={board['m5_board_id']}")
 
