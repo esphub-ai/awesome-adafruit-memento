@@ -1,0 +1,3 @@
+dependencies:
+  video_stream_server:
+    path: "${EH_PROJECT_DIR}/video_stream_server"

@@ -1,0 +1,97 @@
+diff --git a/examples/camera/video_stream_server/main/stram_server.c b/examples/camera/video_stream_server/main/stram_server.c
+index 4aa9174..9358995 100644
+--- a/examples/camera/video_stream_server/main/stram_server.c
++++ b/examples/camera/video_stream_server/main/stram_server.c
+@@ -5,4 +5,8 @@
+  */
+
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/queue.h"
+@@ -16,5 +20,5 @@
+ static const char *_STREAM_CONTENT_TYPE = "multipart/x-mixed-replace;boundary=" PART_BOUNDARY;
+ static const char *_STREAM_BOUNDARY = "\r\n--" PART_BOUNDARY "\r\n";
+-static const char *_STREAM_PART = "Content-Type: image/jpeg\r\nContent-Length: %u\r\nX-Timestamp: %d.%06d\r\n\r\n";
++static const char *_STREAM_PART = "Content-Type: image/jpeg\r\nContent-Length: %zu\r\nX-Timestamp: %ld.%06ld\r\n\r\n";
+ static QueueHandle_t xQueueFrameI = NULL;
+ static bool gReturnFB = true;
+@@ -30,5 +34,5 @@ static esp_err_t stream_handler(httpd_req_t *req)
+     size_t _jpg_buf_len = 0;
+     uint8_t *_jpg_buf = NULL;
+-    char *part_buf[128];
++    char part_buf[128];
+
+     res = httpd_resp_set_type(req, _STREAM_CONTENT_TYPE);
+@@ -59,6 +63,7 @@ static esp_err_t stream_handler(httpd_req_t *req)
+             res = httpd_resp_send_chunk(req, _STREAM_BOUNDARY, strlen(_STREAM_BOUNDARY));
+             if (res == ESP_OK) {
+-                size_t hlen = snprintf((char *)part_buf, 128, _STREAM_PART, _jpg_buf_len, _timestamp.tv_sec, _timestamp.tv_usec);
+-                res = httpd_resp_send_chunk(req, (const char *)part_buf, hlen);
++                size_t hlen = snprintf(part_buf, sizeof(part_buf), _STREAM_PART, _jpg_buf_len,
++                                       (long)_timestamp.tv_sec, (long)_timestamp.tv_usec);
++                res = httpd_resp_send_chunk(req, part_buf, hlen);
+             }
+             if (res == ESP_OK) {
+diff --git a/examples/camera/video_stream_server/main/take_picture.c b/examples/camera/video_stream_server/main/take_picture.c
+index 15b359d..89be5e7 100644
+--- a/examples/camera/video_stream_server/main/take_picture.c
++++ b/examples/camera/video_stream_server/main/take_picture.c
+@@ -5,4 +5,5 @@
+  */
+
++#include <assert.h>
+ #include <stdio.h>
+ #include <string.h>
+@@ -11,13 +12,10 @@
+ #include "freertos/queue.h"
+
+-#include "esp_event.h"
+-#include "nvs_flash.h"
+ #include "esp_log.h"
+
+ #include "camera_pin.h"
+-#include "app_wifi.h"
+ #include "esp_camera.h"
+
+-#define TEST_ESP_OK(ret) assert(ret == ESP_OK)
++#define TEST_ESP_OK(ret) ESP_ERROR_CHECK(ret)
+ #define TEST_ASSERT_NOT_NULL(ret) assert(ret != NULL)
+
+@@ -35,6 +33,6 @@ static esp_err_t init_camera(uint32_t xclk_freq_hz, pixformat_t pixel_format, fr
+         .pin_reset = CAMERA_PIN_RESET,
+         .pin_xclk = CAMERA_PIN_XCLK,
+-        .pin_sscb_sda = CAMERA_PIN_SIOD,
+-        .pin_sscb_scl = CAMERA_PIN_SIOC,
++        .pin_sccb_sda = CAMERA_PIN_SIOD,
++        .pin_sccb_scl = CAMERA_PIN_SIOC,
+
+         .pin_d7 = CAMERA_PIN_D7,
+@@ -66,4 +64,7 @@ static esp_err_t init_camera(uint32_t xclk_freq_hz, pixformat_t pixel_format, fr
+     //initialize the camera
+     esp_err_t ret = esp_camera_init(&camera_config);
++    if (ret != ESP_OK) {
++        return ret;
++    }
+
+     sensor_t *s = esp_camera_sensor_get();
+@@ -91,14 +92,13 @@ static esp_err_t init_camera(uint32_t xclk_freq_hz, pixformat_t pixel_format, fr
+ }
+
+-void app_main()
++void video_stream_server_main(void)
+ {
+-    app_wifi_main();
+-
+     camera_fb_t *frame;
+
+     xQueueIFrame = xQueueCreate(2, sizeof(camera_fb_t *));
++    TEST_ASSERT_NOT_NULL(xQueueIFrame);
+
+     /* It is recommended to use a camera sensor with JPEG compression to maximize the speed */
+-    TEST_ESP_OK(init_camera(10000000, PIXFORMAT_JPEG, FRAMESIZE_QVGA, 2));
++    TEST_ESP_OK(init_camera(20000000, PIXFORMAT_JPEG, FRAMESIZE_QVGA, 2));
+
+     TEST_ESP_OK(start_stream_server(xQueueIFrame, true));
