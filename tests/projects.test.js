@@ -51,8 +51,9 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   const expectedSlugs = [
-    "rgb-blink"
-];
+    "rgb-blink",
+    "video-stream-server",
+  ];
   assert.equal(projects.length, expectedSlugs.length);
   const slugs = projects.map((p) => p.slug);
   for (const expected of expectedSlugs) {
@@ -67,7 +68,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 1);
+  assert.equal(totalTargets, expectedSlugs.length);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
@@ -82,6 +83,7 @@ test("detectImageContentType checks magic headers and extensions", () => {
 test("planBuilds handles initial push, code edits, metadata-only edits, shared inputs, board filter, and tags", async () => {
   const { projects } = await validateRepo();
   const all = projects.map((p) => ({ slug: p.slug, boards: p.boards }));
+  const allTargetCount = all.reduce((count, project) => count + project.boards.length, 0);
   const sha = "a".repeat(40);
   const sample = all.find((p) => p.slug === "rgb-blink");
   assert.ok(sample);
@@ -89,7 +91,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 1);
+  assert.equal(initial.buildTargets.length, allTargetCount);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -122,7 +124,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 1);
+  assert.equal(sharedEdit.buildTargets.length, allTargetCount);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -144,7 +146,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 1);
+  assert.equal(tagged.buildTargets.length, allTargetCount);
   assert.equal(tagged.publish, true);
 });
 
