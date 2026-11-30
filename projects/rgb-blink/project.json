@@ -1,0 +1,13 @@
+{
+  "id": "056c43f9-1a10-4001-89cf-61500c36492a",
+  "name": "MEMENTO RGB Blink",
+  "description": "Blink the onboard NeoPixel status LED on GPIO1 at low brightness.",
+  "boards": [
+    "adafruit/memento"
+  ],
+  "upstream": "https://github.com/espressif/esp-idf/blob/f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0/examples/get-started/blink/main/blink_example_main.c",
+  "tags": [
+    "example"
+  ],
+  "author_id": "espressif"
+}
