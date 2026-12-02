@@ -1,7 +1,7 @@
 {
   "id": "056c43f9-1a10-4001-89cf-61500c36492a",
   "name": "MEMENTO RGB Blink",
-  "description": "Blink the onboard NeoPixel status LED on GPIO1 at low brightness.",
+  "description": "EspHub adaptation for Adafruit MEMENTO Camera Board based on espressif/esp-idf blink example (commit f5c3654a). Blink the onboard NeoPixel status LED on GPIO1 at low brightness.",
   "boards": [
     "adafruit/memento"
   ],

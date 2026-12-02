@@ -1,7 +1,7 @@
 {
   "id": "9a912bd7-15c2-4fce-bd32-ddea37bf881d",
   "name": "MEMENTO HTTP MJPEG Stream",
-  "description": "Espressif’s native ESP-IDF video_stream_server on the Adafruit MEMENTO OV5640 camera. Stream QVGA video at /stream over EspHub-managed Wi-Fi.",
+  "description": "EspHub port of espressif/esp-iot-solution (commit 4a569c9a) for Adafruit MEMENTO Camera Board. Espressif’s native ESP-IDF video_stream_server on the Adafruit MEMENTO OV5640 camera. Stream QVGA video at /stream over EspHub-managed Wi-Fi.",
   "boards": ["adafruit/memento"],
   "upstream": "https://github.com/espressif/esp-iot-solution/tree/4a569c9a49e9aecc548a396da71fbde560243a5a/examples/camera/video_stream_server",
   "tags": ["camera", "stream"],
