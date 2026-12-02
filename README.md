@@ -10,7 +10,6 @@ EspHub projects and firmware examples for Adafruit MEMENTO (pyCamera S3).
 
 | Slug | Name | Boards |
 | --- | --- | --- |
-| [rgb-blink](projects/rgb-blink) | MEMENTO RGB Blink | `adafruit/memento` |
 | [video-stream-server](projects/video-stream-server) | MEMENTO HTTP MJPEG Stream | `adafruit/memento` |
 
 After the camera joins the saved Wi-Fi network, open `http://<device-ip>/stream` to view the QVGA MJPEG feed. The HTTP stream is unauthenticated and intended for a trusted local network. The project cover shows the stream endpoint running with simulated camera frames.
