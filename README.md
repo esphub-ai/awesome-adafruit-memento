@@ -2,6 +2,15 @@
 
 EspHub projects and firmware examples for Adafruit MEMENTO (pyCamera S3).
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards. The projects in this repository are published to the EspHub catalog and can be installed over the air.
+
+- **Board pages:** [Adafruit MEMENTO Camera Board](https://esphub.ai/boards/adafruit/memento)
+- **Project pages:** [MEMENTO HTTP MJPEG Stream](https://esphub.ai/projects/memento-http-mjpeg-stream)
+- **Compare:** [ESP32-S3 boards with display](https://esphub.ai/boards/best/esp32-s3-display) · [ESP32 boards for voice & AI assistants](https://esphub.ai/boards/best/esp32-voice-ai) · [ESP32 camera boards](https://esphub.ai/boards/best/esp32-camera)
+- **Browse:** [All Adafruit boards](https://esphub.ai/boards/adafruit) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Supported Boards
 
 - `adafruit/memento`
